@@ -1,0 +1,179 @@
+/* Scope class detection to our own source. `source(none)` disables Tailwind's
+   automatic project-wide file walk (which otherwise blocks forever trying to
+   read the harness's `.stream` FIFO under claude-auto/); the explicit @source
+   rules below cover everywhere we actually write class names. */
+@import 'tailwindcss' source(none);
+@source '../index.html';
+@source './**/*.{ts,tsx}';
+
+/* Manual dark mode: toggled by a `.dark` class on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Design tokens ────────────────────────────────────────────────────────────
+   Editorial / museum feel: warm paper light theme + espresso dark theme, a
+   muted berry accent for highlighted endings, and distinct-but-muted gender
+   hues. Semantic CSS variables flip with the theme; @theme maps Tailwind color
+   utilities onto them. */
+@theme {
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-serif: 'PT Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --color-paper: var(--c-paper);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-faint: var(--c-faint);
+  --color-rule: var(--c-rule);
+  --color-accent: var(--c-accent);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-masc: var(--c-masc);
+  --color-masc-soft: var(--c-masc-soft);
+  --color-fem: var(--c-fem);
+  --color-fem-soft: var(--c-fem-soft);
+  --color-neut: var(--c-neut);
+  --color-neut-soft: var(--c-neut-soft);
+}
+
+:root {
+  --c-paper: #faf7f2;
+  --c-surface: #ffffff;
+  --c-raised: #fffdf9;
+  --c-ink: #1f1b16;
+  --c-muted: #6b5f52;
+  --c-faint: #9c8f7f;
+  --c-rule: #e0d8cc;
+  --c-accent: #8e3b5e;
+  --c-accent-soft: #f3e2e9;
+  --c-accent-ink: #6d2645;
+  --c-masc: #3f5c7a;
+  --c-masc-soft: #e6ecf3;
+  --c-fem: #97426a;
+  --c-fem-soft: #f5e4ec;
+  --c-neut: #9a6b2f;
+  --c-neut-soft: #f4ead9;
+}
+
+.dark {
+  --c-paper: #191512;
+  --c-surface: #221d18;
+  --c-raised: #2a241e;
+  --c-ink: #efe7db;
+  --c-muted: #b1a390;
+  --c-faint: #857868;
+  --c-rule: #38302a;
+  --c-accent: #d98aa6;
+  --c-accent-soft: #3a2530;
+  --c-accent-ink: #f0c2d1;
+  --c-masc: #8fb0d0;
+  --c-masc-soft: #26313c;
+  --c-fem: #d68bb0;
+  --c-fem-soft: #382530;
+  --c-neut: #d3a969;
+  --c-neut-soft: #38301f;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--c-paper);
+    color: var(--c-ink);
+    font-family: var(--font-serif);
+    font-feature-settings: 'liga' 1, 'kern' 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
+  }
+
+  ::selection {
+    background-color: var(--c-accent-soft);
+    color: var(--c-accent-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  /* Thin, elegant scrollbar for horizontal table overflow. */
+  .thin-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-rule) transparent;
+  }
+  .thin-scroll::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+  .thin-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--c-rule);
+    border-radius: 999px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+}
+
+/* ── Utilities & motion ──────────────────────────────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
+  /* Subtle fade + rise on section changes and card reveals. */
+  .animate-rise {
+    animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade {
+    animation: fade 0.35s ease both;
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-rise,
+    .animate-fade {
+      animation: none;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
