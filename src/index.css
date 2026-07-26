@@ -11,9 +11,9 @@
 
 /* ── Design tokens ────────────────────────────────────────────────────────────
    Editorial / museum feel: warm paper light theme + espresso dark theme, a
-   muted berry accent for highlighted endings, and distinct-but-muted gender
-   hues. Semantic CSS variables flip with the theme; @theme maps Tailwind color
-   utilities onto them. */
+   refined ocean-blue accent for highlighted endings, and a distinct-but-muted
+   gender triad (blue / green / amber). Semantic CSS variables flip with the
+   theme; @theme maps Tailwind color utilities onto them. */
 @theme {
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-serif: 'PT Serif', Georgia, 'Times New Roman', serif;
@@ -45,13 +45,13 @@
   --c-muted: #6b5f52;
   --c-faint: #9c8f7f;
   --c-rule: #e0d8cc;
-  --c-accent: #8e3b5e;
-  --c-accent-soft: #f3e2e9;
-  --c-accent-ink: #6d2645;
+  --c-accent: #245e8c;
+  --c-accent-soft: #e6eef5;
+  --c-accent-ink: #1b4066;
   --c-masc: #3f5c7a;
   --c-masc-soft: #e6ecf3;
-  --c-fem: #97426a;
-  --c-fem-soft: #f5e4ec;
+  --c-fem: #3d7a55;
+  --c-fem-soft: #e2efe7;
   --c-neut: #9a6b2f;
   --c-neut-soft: #f4ead9;
 }
@@ -64,13 +64,13 @@
   --c-muted: #b1a390;
   --c-faint: #857868;
   --c-rule: #38302a;
-  --c-accent: #d98aa6;
-  --c-accent-soft: #3a2530;
-  --c-accent-ink: #f0c2d1;
+  --c-accent: #78afe0;
+  --c-accent-soft: #1f2c3a;
+  --c-accent-ink: #bfdaf3;
   --c-masc: #8fb0d0;
   --c-masc-soft: #26313c;
-  --c-fem: #d68bb0;
-  --c-fem-soft: #382530;
+  --c-fem: #81c598;
+  --c-fem-soft: #1d2e24;
   --c-neut: #d3a969;
   --c-neut-soft: #38301f;
 }
