@@ -12,7 +12,7 @@
 /* ── Design tokens ────────────────────────────────────────────────────────────
    Editorial / museum feel: warm paper light theme + espresso dark theme, a
    refined ocean-blue accent for highlighted endings, and a distinct-but-muted
-   gender triad (blue / green / amber). Semantic CSS variables flip with the
+   gender triad (blue / berry / amber). Semantic CSS variables flip with the
    theme; @theme maps Tailwind color utilities onto them. */
 @theme {
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
@@ -50,8 +50,8 @@
   --c-accent-ink: #1b4066;
   --c-masc: #3f5c7a;
   --c-masc-soft: #e6ecf3;
-  --c-fem: #3d7a55;
-  --c-fem-soft: #e2efe7;
+  --c-fem: #97426a;
+  --c-fem-soft: #f5e4ec;
   --c-neut: #9a6b2f;
   --c-neut-soft: #f4ead9;
 }
@@ -69,8 +69,8 @@
   --c-accent-ink: #bfdaf3;
   --c-masc: #8fb0d0;
   --c-masc-soft: #26313c;
-  --c-fem: #81c598;
-  --c-fem-soft: #1d2e24;
+  --c-fem: #d68bb0;
+  --c-fem-soft: #382530;
   --c-neut: #d3a969;
   --c-neut-soft: #38301f;
 }
